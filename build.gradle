@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+}
+
+group = 'ru.netology'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Платформа для тестов JUnit 5
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
+
+    // Selenide для UI-тестов
+    testImplementation 'com.codeborne:selenide:6.19.1'
+
+    // Драйвер для подключения к MySQL
+    testImplementation 'mysql:mysql-connector-java:8.0.33'
+
+    // Утилита для упрощения работы с JDBC (SQL запросами)
+    testImplementation 'commons-dbutils:commons-dbutils:1.7'
+
+    // Lombok (для сокращения кода data-классов)
+    testCompileOnly 'org.projectlombok:lombok:1.18.30'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+    // Rest Assured (для тестирования API - необязательная задача)
+    testImplementation 'io.rest-assured:rest-assured:5.3.2'
+    testImplementation 'io.rest-assured:json-schema-validator:5.3.2'
+}
+
+test {
+    useJUnitPlatform()
+    // Для корректного отображения кириллицы в отчетах/консоли
+    systemProperty 'file.encoding', 'UTF-8'
+}
+
+// Настройка кодировки при компиляции
+compileJava.options.encoding = 'UTF-8'
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
